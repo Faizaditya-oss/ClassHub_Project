@@ -36,13 +36,15 @@ app.use((err, req, res, next) => {
 });
 
 // Start Server
-app.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(` CLASSHUB - Platform Profil & Informasi Kelas (AI)`);
-  console.log(` Server berjalan di http://localhost:${PORT}`);
-  console.log(` Environment      : ${process.env.NODE_ENV || 'development'}`);
-  console.log(` Tahap 1          : Fondasi MVC, Tailwind, & EJS Berhasil`);
-  console.log(`====================================================`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(` CLASSHUB - Platform Profil & Informasi Kelas (AI)`);
+    console.log(` Server berjalan di http://localhost:${PORT}`);
+    console.log(` Environment      : ${process.env.NODE_ENV || 'development'}`);
+    console.log(` Tahap 1          : Fondasi MVC, Tailwind, & EJS Berhasil`);
+    console.log(`====================================================`);
+  });
+}
 
 module.exports = app;
