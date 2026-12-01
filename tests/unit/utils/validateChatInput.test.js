@@ -1,6 +1,6 @@
-const { describe, it, expect, vi } = require('vitest');
 const validateChatInput = require('../../../middleware/validateChatInput');
 const { validMessage, emptyMessage, tooLongMessage } = require('../../fixtures/chatData');
+
 
 function createMockRes() {
   const res = {};
