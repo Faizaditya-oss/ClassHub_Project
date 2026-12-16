@@ -39,7 +39,8 @@ async function runSql(pool, filename) {
 const REQUIRED_COLUMNS = {
   class_profiles: ['name', 'short_name', 'missions', 'socials'],
   members: ['name', 'nim', 'role', 'department', 'avatar', 'quote', 'featured'],
-  activities: ['title', 'category', 'activity_date', 'event_time', 'location', 'description', 'image', 'status']
+  activities: ['title', 'category', 'activity_date', 'event_time', 'location', 'description', 'image', 'status'],
+  admin_users: ['username', 'password_hash', 'full_name', 'email', 'role', 'is_active']
 };
 
 async function prepareLegacySchema(pool) {
@@ -78,7 +79,7 @@ async function prepareLegacySchema(pool) {
   }
 
   console.log('Skema lama yang tidak kompatibel dan kosong akan dibuat ulang.');
-  await pool.query('DROP TABLE IF EXISTS activities, members, class_profiles CASCADE');
+  await pool.query('DROP TABLE IF EXISTS activities, members, class_profiles, admin_users, session CASCADE');
 }
 
 async function main() {
@@ -90,16 +91,18 @@ async function main() {
     await runSql(pool, 'schema.sql');
     await runSql(pool, 'seed.sql');
 
-    const [profiles, members, activities] = await Promise.all([
+    const [profiles, members, activities, admins] = await Promise.all([
       pool.query('SELECT COUNT(*)::int AS total FROM class_profiles'),
       pool.query('SELECT COUNT(*)::int AS total FROM members'),
-      pool.query('SELECT COUNT(*)::int AS total FROM activities')
+      pool.query('SELECT COUNT(*)::int AS total FROM activities'),
+      pool.query('SELECT COUNT(*)::int AS total FROM admin_users')
     ]);
 
     console.log('Inisialisasi selesai:');
     console.log(`- class_profiles : ${profiles.rows[0].total} baris`);
     console.log(`- members        : ${members.rows[0].total} baris`);
     console.log(`- activities     : ${activities.rows[0].total} baris`);
+    console.log(`- admin_users    : ${admins.rows[0].total} baris`);
   } finally {
     await pool.end();
   }

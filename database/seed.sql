@@ -99,3 +99,12 @@ ON CONFLICT (title) DO UPDATE SET
   description = EXCLUDED.description,
   image = EXCLUDED.image,
   status = EXCLUDED.status;
+
+INSERT INTO admin_users (username, password_hash, full_name, email, role, is_active) VALUES
+  ('admin', '$2b$10$GBZtUEPgph0OlKwTcH5gGuVvXgFfSgf3pFNWHVwf8kyuv45d7vsk6', 'Administrator', 'admin@classhub.local', 'superadmin', TRUE)
+ON CONFLICT (username) DO UPDATE SET
+  password_hash = EXCLUDED.password_hash,
+  full_name = EXCLUDED.full_name,
+  email = EXCLUDED.email,
+  role = EXCLUDED.role,
+  is_active = EXCLUDED.is_active;

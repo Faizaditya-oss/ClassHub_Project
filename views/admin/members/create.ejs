@@ -1,0 +1,168 @@
+<%- include('../../partials/header') %>
+<%- include('../../partials/navbar') %>
+
+<main class="flex-grow py-12">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-8 gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold mb-3">
+          Panel Admin
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Tambah Anggota Baru
+        </h1>
+        <p class="text-slate-600 mt-2 text-base">
+          Isi formulir di bawah untuk menambahkan anggota ke kelas.
+        </p>
+      </div>
+
+      <a href="/admin/members" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all self-start md:self-auto">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Kembali
+      </a>
+    </div>
+
+    <!-- Error Message -->
+    <% if (error) { %>
+      <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700 flex items-center gap-2">
+        <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+        </svg>
+        <%= error %>
+      </div>
+    <% } %>
+
+    <!-- Form -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+      <form method="POST" action="/admin/members/create" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Nama -->
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              value="<%= formData.name || '' %>"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
+              placeholder="Contoh: Arya Pratama"
+            >
+          </div>
+
+          <!-- NIM -->
+          <div>
+            <label for="nim" class="block text-sm font-medium text-slate-700 mb-1.5">NIM <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="nim"
+              name="nim"
+              required
+              value="<%= formData.nim || '' %>"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
+              placeholder="Contoh: 240101001"
+            >
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Role -->
+          <div>
+            <label for="role" class="block text-sm font-medium text-slate-700 mb-1.5">Role <span class="text-red-500">*</span></label>
+            <select
+              id="role"
+              name="role"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all appearance-none bg-no-repeat bg-right pr-10"
+              style="background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e\"); background-position: right 0.5rem center; background-size: 1.5em 1.5em;"
+            >
+              <option value="" disabled <% if (!formData.role) { %>selected<% } %>>Pilih Role</option>
+              <option value="Ketua Kelas" <% if (formData.role === 'Ketua Kelas') { %>selected<% } %>>Ketua Kelas</option>
+              <option value="Wakil Ketua" <% if (formData.role === 'Wakil Ketua') { %>selected<% } %>>Wakil Ketua</option>
+              <option value="Sekretaris 1" <% if (formData.role === 'Sekretaris 1') { %>selected<% } %>>Sekretaris 1</option>
+              <option value="Sekretaris 2" <% if (formData.role === 'Sekretaris 2') { %>selected<% } %>>Sekretaris 2</option>
+              <option value="Bendahara 1" <% if (formData.role === 'Bendahara 1') { %>selected<% } %>>Bendahara 1</option>
+              <option value="Bendahara 2" <% if (formData.role === 'Bendahara 2') { %>selected<% } %>>Bendahara 2</option>
+              <option value="Koordinator Akademik" <% if (formData.role === 'Koordinator Akademik') { %>selected<% } %>>Koordinator Akademik</option>
+              <option value="Koordinator Humas & Media" <% if (formData.role === 'Koordinator Humas & Media') { %>selected<% } %>>Koordinator Humas & Media</option>
+              <option value="Anggota" <% if (formData.role === 'Anggota') { %>selected<% } %>>Anggota</option>
+            </select>
+          </div>
+
+          <!-- Bidang/Departement -->
+          <div>
+            <label for="department" class="block text-sm font-medium text-slate-700 mb-1.5">Bidang / Departemen</label>
+            <input
+              type="text"
+              id="department"
+              name="department"
+              value="<%= formData.department || '' %>"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
+              placeholder="Contoh: Pengembangan Organisasi"
+            >
+          </div>
+        </div>
+
+        <!-- Avatar URL -->
+        <div>
+          <label for="avatar" class="block text-sm font-medium text-slate-700 mb-1.5">URL Foto Profil (Avatar)</label>
+          <input
+            type="url"
+            id="avatar"
+            name="avatar"
+            value="<%= formData.avatar || '' %>"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
+            placeholder="https://images.unsplash.com/photo-xxx?auto=format&fit=crop&w=400&q=80"
+          >
+          <p class="text-xs text-slate-500 mt-1">Gunakan URL gambar dari Unsplash atau layanan serupa. Dibiarkan kosong untuk default.</p>
+        </div>
+
+        <!-- Quote -->
+        <div>
+          <label for="quote" class="block text-sm font-medium text-slate-700 mb-1.5">Kutipan / Moto</label>
+          <textarea
+            id="quote"
+            name="quote"
+            rows="3"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none"
+            placeholder="Contoh: Memimpin dengan keteladanan dan merangkul kebersamaan."
+          ><%= formData.quote || '' %></textarea>
+        </div>
+
+        <!-- Featured -->
+        <div class="flex items-center gap-3">
+          <input
+            type="checkbox"
+            id="featured"
+            name="featured"
+            <% if (formData.featured) { %>checked<% } %>
+            class="w-5 h-5 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+          >
+          <label for="featured" class="text-sm font-medium text-slate-700 cursor-pointer">
+            Jadikan Anggota Inti (ditampilkan di halaman utama)
+          </label>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200">
+          <button
+            type="submit"
+            class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-all shadow-sm shadow-brand-600/20"
+          >
+            Simpan Anggota
+          </button>
+          <a href="/admin/members" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-center hover:bg-slate-200 border border-slate-200 transition-all">
+            Batal
+          </a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</main>
+
+<%- include('../../partials/footer') %>

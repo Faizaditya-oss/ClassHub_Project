@@ -44,3 +44,23 @@ CREATE TABLE IF NOT EXISTS activities (
   status         VARCHAR(30) NOT NULL DEFAULT 'Mendatang'
                  CHECK (status IN ('Selesai', 'Mendatang', 'Berlangsung'))
 );
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id           SERIAL PRIMARY KEY,
+  username     VARCHAR(50) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  full_name    VARCHAR(150),
+  email        VARCHAR(150),
+  role         VARCHAR(50) NOT NULL DEFAULT 'admin',
+  is_active    BOOLEAN NOT NULL DEFAULT TRUE,
+  last_login   TIMESTAMP WITH TIME ZONE,
+  created_at   TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at   TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS session (
+  sid        VARCHAR NOT NULL PRIMARY KEY,
+  sess       JSONB NOT NULL,
+  expire     TIMESTAMP WITH TIME ZONE NOT NULL
+);
+CREATE INDEX IF NOT EXISTS IDX_session_expire ON session (expire);
