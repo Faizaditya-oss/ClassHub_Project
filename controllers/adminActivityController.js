@@ -141,7 +141,7 @@ exports.getEditActivity = async (req, res) => {
       title: 'Edit Kegiatan - CLASSHUB Admin',
       activePage: 'admin-activities',
       activity: mapActivityRow(result.rows[0]),
-      error: null
+      error: req.query.error || null
     });
   } catch (error) {
     console.error('Get edit activity error:', error);
@@ -151,7 +151,8 @@ exports.getEditActivity = async (req, res) => {
 
 exports.postEditActivity = async (req, res) => {
   const { id } = req.params;
-  const { title, category, activity_date, event_time, location, description, image, status } = req.body;
+  const { title, category, activity_date, event_time, location, description, status } = req.body;
+  const image = req.file ? `/uploads/activities/${req.file.filename}` : null;
 
   if (!title || !category || !activity_date) {
     return res.render('admin/activities/edit', {
@@ -165,7 +166,7 @@ exports.postEditActivity = async (req, res) => {
   try {
     await pool.query(
       `UPDATE activities
-       SET title = $1, category = $2, activity_date = $3, event_time = $4, location = $5, description = $6, image = $7, status = $8
+       SET title = $1, category = $2, activity_date = $3, event_time = $4, location = $5, description = $6, image = COALESCE($7, image), status = $8
        WHERE id = $9`,
       [
         title,
@@ -174,7 +175,7 @@ exports.postEditActivity = async (req, res) => {
         event_time || null,
         location || null,
         description || null,
-        image || null,
+        image,
         status || 'Mendatang',
         id
       ]
