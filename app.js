@@ -7,6 +7,7 @@ require('dotenv').config();
 
 const indexRoutes = require('./routes/indexRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const TelegramPollingService = require('./services/telegramPolling.service');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -65,14 +66,26 @@ app.use((err, req, res, next) => {
 
 // Start Server
 if (require.main === module) {
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`====================================================`);
     console.log(` CLASSHUB - Platform Profil & Informasi Kelas (AI)`);
     console.log(` Server berjalan di http://localhost:${PORT}`);
     console.log(` Environment      : ${process.env.NODE_ENV || 'development'}`);
     console.log(` Tahap 1          : Fondasi MVC, Tailwind, & EJS Berhasil`);
     console.log(`====================================================`);
+    TelegramPollingService.startPolling();
   });
+
+  const shutdown = async (signal) => {
+    console.log(`\nMenerima ${signal}, menghentikan aplikasi...`);
+    await TelegramPollingService.stopPolling();
+    server.close(() => {
+      pool.end().catch(() => {}).finally(() => process.exit(0));
+    });
+  };
+
+  process.once('SIGINT', () => shutdown('SIGINT'));
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
 }
 
 module.exports = app;

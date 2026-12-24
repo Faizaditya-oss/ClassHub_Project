@@ -1,4 +1,5 @@
 const pool = require('../config/database');
+const TelegramService = require('../services/telegram.service');
 
 const INDONESIAN_MONTHS = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -95,6 +96,15 @@ exports.postCreateActivity = async (req, res) => {
         status || 'Mendatang'
       ]
     );
+
+    await TelegramService.notifyActivityCreated({
+      title,
+      category,
+      activity_date,
+      event_time,
+      location,
+      status: status || 'Mendatang'
+    });
 
     res.redirect('/admin/activities?success=Kegiatan berhasil ditambahkan.');
   } catch (error) {
