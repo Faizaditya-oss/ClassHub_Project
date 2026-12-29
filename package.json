@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "loadtest": "node scripts/load-test.js"
   },
   "keywords": [
     "classhub",
